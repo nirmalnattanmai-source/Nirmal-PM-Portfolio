@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nirmal NR — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a1628;--navy2:#0f2040;--blue:#1b4f8a;--accent:#4a9eff;
+  --gold:#c9a84c;--white:#f5f2ee;--muted:#8a9bb0;--card:#111e35;
+  --border:rgba(74,158,255,0.15);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,22,40,0.85);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent);}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-resume{padding:0.5rem 1.25rem;background:var(--accent);color:var(--navy);font-size:0.78rem;font-weight:500;border:none;border-radius:2px;cursor:pointer;letter-spacing:0.04em;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity 0.2s;}
+.nav-resume:hover{opacity:0.85;}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(27,79,138,0.25) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(74,158,255,0.08) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,158,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(74,158,255,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.hero-content{position:relative;max-width:720px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--accent);}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,6vw,5rem);line-height:1.08;color:var(--white);margin-bottom:0.5rem;}
+h1 em{color:var(--accent);font-style:italic;}
+.hero-sub{font-size:1.05rem;color:var(--muted);margin:1.5rem 0 2.5rem;line-height:1.7;max-width:520px;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{padding:0.8rem 2rem;background:var(--accent);color:var(--navy);font-size:0.85rem;font-weight:500;border:none;border-radius:2px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary:hover{opacity:0.85;}
+.btn-outline{padding:0.8rem 2rem;background:transparent;color:var(--accent);font-size:0.85rem;border:0.5px solid var(--accent);border-radius:2px;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{background:rgba(74,158,255,0.08);}
+.hero-stats{position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2rem;}
+.stat{text-align:right;}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2.5rem;color:var(--accent);line-height:1;}
+.stat-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+section{padding:5rem 2.5rem;}
+.section-tag{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--accent);}
+h2{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:0.5rem;color:var(--white);}
+.section-desc{color:var(--muted);font-size:0.92rem;line-height:1.7;max-width:520px;margin-bottom:3rem;}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:0.92rem;margin-bottom:1rem;}
+.about-text p span{color:var(--white);}
+.about-contact{margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem;}
+.contact-item{display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--muted);}
+.contact-item a{color:var(--accent);text-decoration:none;}
+.contact-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.skills-panel{background:var(--card);border:0.5px solid var(--border);border-radius:4px;padding:1.5rem;}
+.skills-panel h3{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;}
+.skill-group{margin-bottom:1.25rem;}
+.skill-group-label{font-size:0.78rem;color:var(--white);font-weight:500;margin-bottom:0.5rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-tag{font-size:0.72rem;padding:3px 10px;border:0.5px solid var(--border);border-radius:2px;color:var(--muted);}
+
+.exp-list{display:flex;flex-direction:column;gap:0;}
+.exp-item{display:grid;grid-template-columns:180px 1fr;gap:2rem;padding:2rem 0;border-bottom:0.5px solid var(--border);}
+.exp-item:last-child{border-bottom:none;}
+.exp-date{font-size:0.78rem;color:var(--muted);letter-spacing:0.06em;padding-top:4px;}
+.exp-company{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;}
+.exp-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:0.75rem;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.exp-bullets li{font-size:0.85rem;color:var(--muted);line-height:1.6;padding-left:1rem;position:relative;}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:0.7rem;top:3px;}
+
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);}
+.comp-card{background:var(--navy);padding:1.5rem;transition:background 0.2s;}
+.comp-card:hover{background:var(--card);}
+.comp-icon{width:32px;height:32px;border:0.5px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent);font-size:14px;}
+.comp-name{font-size:0.88rem;color:var(--white);font-weight:500;margin-bottom:0.3rem;}
+.comp-desc{font-size:0.75rem;color:var(--muted);line-height:1.5;}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+.tool-card{background:var(--card);border:0.5px solid var(--border);border-radius:4px;padding:1.25rem;}
+.tool-category{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.tool-items{display:flex;flex-wrap:wrap;gap:6px;}
+.tool-item{font-size:0.78rem;padding:4px 12px;background:rgba(74,158,255,0.07);border:0.5px solid var(--border);border-radius:2px;color:var(--muted);}
+
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.edu-card{background:var(--card);border:0.5px solid var(--border);border-radius:4px;padding:1.75rem;position:relative;overflow:hidden;}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);}
+.edu-degree{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);margin-bottom:0.4rem;}
+.edu-field{font-size:0.82rem;color:var(--accent);margin-bottom:0.6rem;}
+.edu-meta{font-size:0.78rem;color:var(--muted);}
+
+.resume-cta{margin-top:3rem;padding:2rem;background:var(--card);border:0.5px solid var(--border);border-radius:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.resume-cta-text h3{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:0.3rem;}
+.resume-cta-text p{font-size:0.85rem;color:var(--muted);}
+
+footer{padding:2.5rem;border-top:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.footer-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--muted);}
+.footer-copy{font-size:0.75rem;color:var(--muted);opacity:0.5;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-content{animation:fadeUp 0.8s ease both;}
+.hero-stats{animation:fadeUp 0.8s 0.2s ease both;}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* Download button pulse */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,158,255,0.4);}50%{box-shadow:0 0 0 8px rgba(74,158,255,0);}}
+.btn-download{animation:pulse 2.5s infinite;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nirmal NR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#tools">Tools</a>
+    <a href="#education">Education</a>
+    <a href="Nirmal_NR_Resume_2026.pdf" download class="nav-resume">
+      &#8595; Resume
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Product Manager</div>
+    <h1>Building products<br/>that <em>matter.</em></h1>
+    <p class="hero-sub">5 years of experience delivering customer-centric digital products across web applications and e-commerce — from ideation to post-launch optimization.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="Nirmal_NR_Resume_2026.pdf" download class="btn-outline btn-download">&#8595; Download Resume</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Companies</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--navy2);">
+  <h2>About Me</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <span>strategic and execution-focused Product Manager</span> with 5 years of experience delivering digital products across e-commerce platforms and web applications.</p>
+      <p>I thrive at the intersection of <span>user empathy and business impact</span> — translating ambiguous business goals into clear, OKR-aligned roadmaps and shipping features that move metrics.</p>
+      <p>My background spans <span>Agile delivery, competitive analysis, go-to-market strategy, and AI-augmented workflows</span> — giving me a well-rounded lens across the full product lifecycle.</p>
+      <div class="about-contact">
+        <div class="contact-item"><span class="contact-dot"></span> nirmalnattanmai@gmail.com</div>
+        <div class="contact-item"><span class="contact-dot"></span> (+91) 77080 19743</div>
+        <div class="contact-item"><span class="contact-dot"></span><a href="https://www.linkedin.com/in/nirmal-nr-1382a0135/" target="_blank">linkedin.com/in/nirmal-nr-1382a0135</a></div>
+        <div class="contact-item"><span class="contact-dot"></span> Bengaluru, Karnataka, India</div>
+      </div>
+    </div>
+    <div class="skills-panel">
+      <h3>Core Competencies</h3>
+      <div class="skill-group">
+        <div class="skill-group-label">Strategy</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Product Vision</span><span class="skill-tag">OKR Definition</span><span class="skill-tag">Go-To-Market</span><span class="skill-tag">Competitive Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Execution</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile / Scrum</span><span class="skill-tag">Sprint Planning</span><span class="skill-tag">Backlog Prioritization</span><span class="skill-tag">UAT</span><span class="skill-tag">PRD / BRD</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Growth</div>
+        <div class="skill-tags">
+          <span class="skill-tag">KPI Frameworks</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">NPS / CSAT</span><span class="skill-tag">Retention Metrics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Career</div>
+  <h2>Experience</h2>
+  <p class="section-desc">End-to-end ownership across product discovery, delivery, and post-launch optimization.</p>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-date">Aug 2022 — Present</div>
+      <div>
+        <div class="exp-company">Maseke</div>
+        <div class="exp-title">Product Manager</div>
+        <ul class="exp-bullets">
+          <li>Extensively led the end-to-end development of a Survey Dashboard engine (web app) for hospital associations across the USA — owning discovery, PRD definition, sprint delivery, and post-launch optimization.</li>
+          <li>Integrated e-commerce capabilities into the Dashboard application, defining workflows, managing RaaS-based ETL data extractions, and driving cross-functional delivery across engineering, design, and QA.</li>
+          <li>Extensively drove HCM dashboard development for Fortune 50 companies — translating complex business requirements into OKR-aligned roadmaps and delivering scalable, high-impact product features.</li>
+          <li>Lead Agile ceremonies and sprint planning, driving cross-functional collaboration across engineering, design, QA, and business teams for on-time, high-quality delivery.</li>
+          <li>Develop Figma wireframes and prototypes; monitor KPIs and performance metrics to drive continuous improvement and stakeholder alignment.</li>
+          <li>Lead UAT planning and post-release validation ensuring feature quality and rapid resolution of production issues.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Feb 2022 — Jun 2022</div>
+      <div>
+        <div class="exp-company">Incedo Technology Solutions Ltd.</div>
+        <div class="exp-title">Business Analyst</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end requirements gathering and product documentation across multiple initiatives, ensuring alignment from discovery to delivery.</li>
+          <li>Partnered with cross-functional stakeholders to define integration strategies and scalable product enhancements.</li>
+          <li>Identified process inefficiencies and drove product-led improvements; supported production releases and resolved functional issues.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Dec 2020 — Oct 2021</div>
+      <div>
+        <div class="exp-company">Klaus IT Solutions Pvt. Ltd.</div>
+        <div class="exp-title">Analyst</div>
+        <ul class="exp-bullets">
+          <li>Conducted detailed requirement analysis and generated data-driven insights to inform feature development and product strategy.</li>
+          <li>Documented comprehensive business and system requirements ensuring alignment between stakeholders and technical teams.</li>
+          <li>Delivered analytical reports and executive-level presentations supporting strategic decision-making.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--navy2);padding-bottom:0;">
+  <div class="section-tag">What I do</div>
+  <h2>Skills &amp; Frameworks</h2>
+</section>
+<div class="comp-grid reveal">
+  <div class="comp-card"><div class="comp-icon">◈</div><div class="comp-name">Roadmap Planning</div><div class="comp-desc">OKR-aligned roadmaps from strategy to sprint-ready backlogs</div></div>
+  <div class="comp-card"><div class="comp-icon">◎</div><div class="comp-name">Agile Delivery</div><div class="comp-desc">Sprint planning, ceremonies, cross-functional execution</div></div>
+  <div class="comp-card"><div class="comp-icon">◇</div><div class="comp-name">User Research</div><div class="comp-desc">Interviews, usability testing, NPS/CSAT, JTBD framework</div></div>
+  <div class="comp-card"><div class="comp-icon">△</div><div class="comp-name">Go-To-Market</div><div class="comp-desc">Launch planning, positioning, adoption tracking, rollout</div></div>
+  <div class="comp-card"><div class="comp-icon">⬡</div><div class="comp-name">Data &amp; Analytics</div><div class="comp-desc">KPI definition, A/B testing, funnel analysis, SQL</div></div>
+  <div class="comp-card"><div class="comp-icon">◉</div><div class="comp-name">AI-Augmented PM</div><div class="comp-desc">PRD drafting with Claude/ChatGPT, Cursor, vibe coding</div></div>
+  <div class="comp-card"><div class="comp-icon">✦</div><div class="comp-name">Prompt Engineering</div><div class="comp-desc">Crafting precise prompts for AI tools to accelerate product workflows</div></div>
+</div>
+
+<!-- TOOLS -->
+<section id="tools" style="background:var(--navy2);">
+  <div class="section-tag">My Stack</div>
+  <h2>Tools &amp; Technology</h2>
+  <p class="section-desc">The tools I use daily to research, design, ship, and measure.</p>
+  <div class="tools-grid reveal">
+    <div class="tool-card"><div class="tool-category">PM &amp; Project</div><div class="tool-items"><span class="tool-item">Jira</span><span class="tool-item">Confluence</span><span class="tool-item">Linear</span><span class="tool-item">Productboard</span><span class="tool-item">Notion</span></div></div>
+    <div class="tool-card"><div class="tool-category">Design &amp; Prototyping</div><div class="tool-items"><span class="tool-item">Figma</span><span class="tool-item">Miro</span><span class="tool-item">Storyboarding</span><span class="tool-item">UX Wireframing</span></div></div>
+    <div class="tool-card"><div class="tool-category">Analytics</div><div class="tool-items"><span class="tool-item">Mixpanel</span><span class="tool-item">Amplitude</span><span class="tool-item">Google Analytics</span><span class="tool-item">Looker</span><span class="tool-item">Metabase</span></div></div>
+    <div class="tool-card"><div class="tool-category">Data &amp; Engineering</div><div class="tool-items"><span class="tool-item">SQL</span><span class="tool-item">Python</span><span class="tool-item">BigQuery</span><span class="tool-item">REST APIs</span><span class="tool-item">ETL Pipelines</span></div></div>
+    <div class="tool-card"><div class="tool-category">AI &amp; Dev Tools</div><div class="tool-items"><span class="tool-item">Claude</span><span class="tool-item">ChatGPT</span><span class="tool-item">Cursor</span><span class="tool-item">GitHub Copilot</span></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">Academic Background</div>
+  <h2>Education</h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-degree">Master of International Business</div>
+      <div class="edu-field">MIB — International Business</div>
+      <div class="edu-meta">GRD College of Science, Coimbatore &nbsp;·&nbsp; 2018 – 2020</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Science</div>
+      <div class="edu-field">Information Technology</div>
+      <div class="edu-meta">GRD College of Science, Coimbatore &nbsp;·&nbsp; 2014 – 2017</div>
+    </div>
+  </div>
+  <div class="resume-cta reveal">
+    <div class="resume-cta-text">
+      <h3>Want to know more?</h3>
+      <p>Download my full resume for a detailed look at my experience and skills.</p>
+    </div>
+    <a href="Nirmal_NR_Resume_2026.pdf" download class="btn-primary btn-download">&#8595; Download Resume</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Nirmal NR — Product Manager</div>
+  <div class="footer-copy">Bengaluru, India &nbsp;·&nbsp; nirmalnattanmai@gmail.com</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
